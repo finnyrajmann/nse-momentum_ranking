@@ -1,28 +1,15 @@
 {
-  "run_date": "2026-11-30",
+  "run_date": "2026-12-01",
   "outcome": "ok",
   "message": "",
   "wrote": {
     "standard": 450,
-    "short": 454,
-    "trend": 1
+    "short": 454
   },
-  "reconciled": {
-    "standard": [
-      "2026-11-25",
-      "2026-11-26",
-      "2026-11-27"
-    ],
-    "short": [
-      "2026-11-25",
-      "2026-11-26",
-      "2026-11-27"
-    ],
-    "trend": [
-      "2026-11-27"
-    ]
-  },
-  "provisional": [],
+  "reconciled": {},
+  "provisional": [
+    "2026-12-01"
+  ],
   "pending": [],
-  "finished_at": "2026-11-30T08:54:12+05:30"
+  "finished_at": "2026-12-01T08:54:13+05:30"
 }
