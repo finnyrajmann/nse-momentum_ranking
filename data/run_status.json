@@ -1,15 +1,26 @@
 {
-  "run_date": "2026-12-01",
+  "run_date": "2026-12-03",
   "outcome": "ok",
   "message": "",
   "wrote": {
     "standard": 450,
     "short": 454
   },
-  "reconciled": {},
+  "reconciled": {
+    "standard": [
+      "2026-12-02"
+    ],
+    "short": [
+      "2026-12-02"
+    ],
+    "trend": [
+      "2026-12-01",
+      "2026-12-02"
+    ]
+  },
   "provisional": [
-    "2026-12-01"
+    "2026-12-03"
   ],
   "pending": [],
-  "finished_at": "2026-12-01T08:54:13+05:30"
+  "finished_at": "2026-12-03T08:54:10+05:30"
 }
