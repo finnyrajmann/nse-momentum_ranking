@@ -266,7 +266,7 @@
   </div>
 
   <footer>
-    source: <span id="source-url"></span> · re-entry marker (◎) = stock re-appeared in the ranked window after dropping out · top row: market-breadth candle (SuperTrend 10,3) — green from the bottom = share of watchlist up, red from the top = share down, drawn to scale
+    source: <span id="source-url"></span> · re-entry marker (◎) = stock re-appeared in the ranked window after dropping out · top row: market trend dot (SuperTrend 10,3 — green/red when more than 50% of the watchlist is up/down), with the breadth candle below it — green from the bottom = share of watchlist up, red from the top = share down, drawn to scale
   </footer>
 
 </div>
@@ -317,7 +317,7 @@ let windowDays = 90;
 
 const ROW_H = 22;        // vertical px per rank slot
 const COL_W = 46;        // horizontal px per trading day
-const MARGIN = { top: 64, right: 90, bottom: 14, left: 34 };   // top holds the date / trend header
+const MARGIN = { top: 82, right: 90, bottom: 14, left: 34 };   // top holds the date / trend dot / breadth candle header
 const GOLDEN_ANGLE = 137.508;
 
 // ── FETCH + PARSE ───────────────────────────────────────
@@ -603,10 +603,11 @@ async function render() {
     }
   }
 
-  // ── header: dates, market-breadth candle, stocks up / down ──
+  // ── header: dates, market-trend dot, market-breadth candle (stocks up / down) ──
   const labelEvery = Math.max(1, Math.ceil(windowDates.length / 14));
-  const Y_DATE = 12, Y_RULE = 60;
-  const CANDLE_W = 10, CANDLE_TOP = 18, CANDLE_H = 32;
+  const Y_DATE = 12, Y_DOT = 27, Y_RULE = 78;
+  const CANDLE_W = 10, CANDLE_TOP = 40, CANDLE_H = 32;
+  const trendColor = (t) => t === 'UP' ? 'var(--up)' : t === 'DOWN' ? 'var(--down)' : 'var(--text-dim)';
   const CANDLE_BOT = CANDLE_TOP + CANDLE_H;
 
   svg.appendChild(g('line', {
@@ -631,6 +632,9 @@ async function render() {
     }
     const t = trendMap.get(d);
     if (!t) return;
+
+    // market-trend dot (SuperTrend majority vote) above the candle
+    svg.appendChild(g('circle', { cx: x, cy: Y_DOT, r: 5, fill: trendColor(t.trend) }));
 
     const total = t.total || 0;
     const upH = total ? (t.up / total) * CANDLE_H : 0;
@@ -674,7 +678,7 @@ async function render() {
     }
 
     const hit = g('rect', {
-      class: 'trend-hit', x: x - COL_W / 2, y: 14, width: COL_W, height: 44, fill: 'transparent',
+      class: 'trend-hit', x: x - COL_W / 2, y: 18, width: COL_W, height: 58, fill: 'transparent',
       style: 'cursor: default;'
     });
     hit.addEventListener('mouseenter', (ev) => showTrendTooltip(ev, d, t));
