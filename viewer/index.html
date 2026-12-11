@@ -266,7 +266,7 @@
   </div>
 
   <footer>
-    source: <span id="source-url"></span> · re-entry marker (◎) = stock re-appeared in the ranked window after dropping out · top row: market trend dot (SuperTrend 10,3 — green/red when more than 50% of the watchlist is up/down) with stocks up ▲ / down ▼
+    source: <span id="source-url"></span> · re-entry marker (◎) = stock re-appeared in the ranked window after dropping out · top row: market-breadth candle (SuperTrend 10,3) — green from the bottom = share of watchlist up, red from the top = share down, drawn to scale
   </footer>
 
 </div>
@@ -603,20 +603,20 @@ async function render() {
     }
   }
 
-  // ── header: dates, market-trend dot, stocks up / down ──
+  // ── header: dates, market-breadth candle, stocks up / down ──
   const labelEvery = Math.max(1, Math.ceil(windowDates.length / 14));
-  const Y_DATE = 12, Y_DOT = 27, Y_UP = 42, Y_DOWN = 53, Y_RULE = 60;
-  const trendColor = (t) => t === 'UP' ? 'var(--up)' : t === 'DOWN' ? 'var(--down)' : 'var(--text-dim)';
+  const Y_DATE = 12, Y_RULE = 60;
+  const CANDLE_W = 10, CANDLE_TOP = 18, CANDLE_H = 32;
+  const CANDLE_BOT = CANDLE_TOP + CANDLE_H;
 
   svg.appendChild(g('line', {
     x1: MARGIN.left, x2: width - MARGIN.right, y1: Y_RULE, y2: Y_RULE,
     stroke: 'var(--grid)', 'stroke-width': 1
   }));
-  [['\u25B2', Y_UP, 'var(--up)'], ['\u25BC', Y_DOWN, 'var(--down)']].forEach(([glyph, y, color]) => {
-    const t = g('text', { x: 10, y, fill: color, 'font-family': 'var(--mono)', 'font-size': 9, opacity: 0.8 });
-    t.textContent = glyph;
-    svg.appendChild(t);
-  });
+
+  // clip paths keep the rounded capsule corners on the coloured fills
+  const defs = g('defs', {});
+  svg.appendChild(defs);
 
   windowDates.forEach((d, i) => {
     const x = xFor(i);
@@ -631,17 +631,50 @@ async function render() {
     }
     const t = trendMap.get(d);
     if (!t) return;
-    svg.appendChild(g('circle', { cx: x, cy: Y_DOT, r: 5, fill: trendColor(t.trend) }));
-    [[t.up, Y_UP, 'var(--up)'], [t.down, Y_DOWN, 'var(--down)']].forEach(([count, y, color]) => {
+
+    const total = t.total || 0;
+    const upH = total ? (t.up / total) * CANDLE_H : 0;
+    const downH = total ? (t.down / total) * CANDLE_H : 0;
+    const left = x - CANDLE_W / 2;
+    const cid = 'candle-clip-' + i;
+
+    const clip = g('clipPath', { id: cid });
+    clip.appendChild(g('rect', { x: left, y: CANDLE_TOP, width: CANDLE_W, height: CANDLE_H, rx: CANDLE_W / 2 }));
+    defs.appendChild(clip);
+
+    // green = share up, from the bottom; red = share down, from the top
+    const fills = g('g', { 'clip-path': `url(#${cid})` });
+    if (upH > 0)   fills.appendChild(g('rect', { x: left, y: CANDLE_BOT - upH, width: CANDLE_W, height: upH, fill: 'var(--up)' }));
+    if (downH > 0) fills.appendChild(g('rect', { x: left, y: CANDLE_TOP, width: CANDLE_W, height: downH, fill: 'var(--down)' }));
+    svg.appendChild(fills);
+
+    // outline shows the full scale, drawn last so it sits on top of the fills
+    svg.appendChild(g('rect', {
+      x: left, y: CANDLE_TOP, width: CANDLE_W, height: CANDLE_H, rx: CANDLE_W / 2,
+      fill: 'none', stroke: 'var(--border)', 'stroke-width': 1
+    }));
+
+    // counts: up beside the green part (right), down beside the red part (left)
+    if (t.up > 0) {
       const c = g('text', {
-        x, y, fill: color, 'font-family': 'var(--mono)', 'font-size': 9,
-        'text-anchor': 'middle', opacity: 0.85
+        x: x + CANDLE_W / 2 + 4, y: CANDLE_BOT - upH / 2 + 3,
+        fill: 'var(--up)', 'font-family': 'var(--mono)', 'font-size': 9, opacity: 0.85
       });
-      c.textContent = count;
+      c.textContent = t.up;
       svg.appendChild(c);
-    });
+    }
+    if (t.down > 0) {
+      const c = g('text', {
+        x: x - CANDLE_W / 2 - 4, y: CANDLE_TOP + downH / 2 + 3,
+        fill: 'var(--down)', 'font-family': 'var(--mono)', 'font-size': 9,
+        'text-anchor': 'end', opacity: 0.85
+      });
+      c.textContent = t.down;
+      svg.appendChild(c);
+    }
+
     const hit = g('rect', {
-      class: 'trend-hit', x: x - COL_W / 2, y: 18, width: COL_W, height: 40, fill: 'transparent',
+      class: 'trend-hit', x: x - COL_W / 2, y: 14, width: COL_W, height: 44, fill: 'transparent',
       style: 'cursor: default;'
     });
     hit.addEventListener('mouseenter', (ev) => showTrendTooltip(ev, d, t));
