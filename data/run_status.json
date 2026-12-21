@@ -1,29 +1,24 @@
 {
-  "run_date": "2026-12-18",
+  "run_date": "2026-12-21",
   "outcome": "warning",
   "message": "Holiday calendar ends 2026-12-31 \u2014 add the next holidays soon.",
   "wrote": {
     "standard": 450,
-    "short": 454
+    "short": 454,
+    "trend": 1
   },
   "reconciled": {
     "standard": [
-      "2026-12-15",
-      "2026-12-16",
-      "2026-12-17"
+      "2026-12-18"
     ],
     "short": [
-      "2026-12-15",
-      "2026-12-16",
-      "2026-12-17"
+      "2026-12-18"
     ],
     "trend": [
-      "2026-12-17"
+      "2026-12-18"
     ]
   },
-  "provisional": [
-    "2026-12-18"
-  ],
+  "provisional": [],
   "pending": [],
-  "finished_at": "2026-12-18T08:54:18+05:30"
+  "finished_at": "2026-12-21T08:54:18+05:30"
 }
