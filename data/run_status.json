@@ -1,25 +1,6 @@
 {
-  "run_date": "2026-12-24",
-  "outcome": "warning",
-  "message": "Holiday calendar ends 2026-12-31 \u2014 add the next holidays soon.",
-  "wrote": {
-    "standard": 452,
-    "short": 454
-  },
-  "reconciled": {
-    "standard": [
-      "2026-12-23"
-    ],
-    "short": [
-      "2026-12-23"
-    ],
-    "trend": [
-      "2026-12-23"
-    ]
-  },
-  "provisional": [
-    "2026-12-24"
-  ],
-  "pending": [],
-  "finished_at": "2026-12-24T08:54:14+05:30"
+  "run_date": "2026-12-25",
+  "outcome": "skipped",
+  "message": "NSE trading holiday (2026-12-25)",
+  "finished_at": "2026-12-25T08:50:43+05:30"
 }
