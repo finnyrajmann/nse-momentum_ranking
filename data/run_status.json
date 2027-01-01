@@ -1,25 +1,25 @@
 {
-  "run_date": "2026-12-31",
+  "run_date": "2027-01-01",
   "outcome": "warning",
-  "message": "Holiday calendar ends 2026-12-31 \u2014 add the next holidays soon.",
+  "message": "Holiday calendar is only confirmed through 2026-12-31 \u2014 update data/nse_holidays.csv and its COVERS_THROUGH row.",
   "wrote": {
     "standard": 452,
     "short": 454
   },
   "reconciled": {
     "standard": [
-      "2026-12-30"
+      "2026-12-31"
     ],
     "short": [
-      "2026-12-30"
+      "2026-12-31"
     ],
     "trend": [
-      "2026-12-30"
+      "2026-12-31"
     ]
   },
   "provisional": [
-    "2026-12-31"
+    "2027-01-01"
   ],
   "pending": [],
-  "finished_at": "2026-12-31T08:54:13+05:30"
+  "finished_at": "2027-01-01T08:54:12+05:30"
 }
